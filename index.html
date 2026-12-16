@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат-бот поддержки</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="chat-screen">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h2>Поддержка</h2>
+                    <span class="status-indicator">Онлайн</span>
+                </div>
+                <button id="clear-chat-btn" class="btn btn-secondary">Очистить</button>
+            </header>
+            
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712039.png" alt="Бот" class="message-avatar">
+                    <div class="message-content">
+                        <p>Здравствуйте! Я бот-помощник. Чем могу помочь?</p>
+                        <span class="message-time">Сейчас</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="typing-indicator" class="typing-indicator hidden">
+                <div class="typing-dots"><span></span><span></span><span></span></div>
+                <span class="typing-text">Бот печатает...</span>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="message-input" placeholder="Напишите сообщение..." class="message-input" autocomplete="off">
+                <button id="send-btn" class="btn btn-primary send-btn">Отправить</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
