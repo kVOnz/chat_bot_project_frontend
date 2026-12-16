@@ -110,7 +110,7 @@ export class ChatService {
         if (lower.includes('время') || lower.includes('который час')) return 'Сейчас самое время сделать перерыв';
         if (lower.includes('оплат')) return 'Оплатить можно через личный кабинет, приложение или через банки-партнеры';
         if (lower.includes('баланс')) return 'Баланс можно посмотреть в личном кабинете';
-        if (lower.includes('спасибо') || lower.includes('благодар')) return 'Обращайтесь!';
+        if (lower.includes('спасибо') || lower.includes('благодар')) return 'Обращайтесь!'
         return 'Извините, я не понял вопрос. Попробуйте переформулировать.';
     }
 }
