@@ -35,11 +35,34 @@ export class ChatService {
         this.saveMessage(text, 'user');
         this.showTyping();
 
-        await this.delay(1500);
-        const response = this.getMockResponse(text);
-        this.hideTyping();
-        this.addMessage(response, 'bot');
-        this.saveMessage(response, 'bot');
+        try {
+            // запрос к бэкy
+            const response = await fetch('http://localhost:8000/chat/message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            const botText = data.bot_reply || 'Извините, произошла ошибка на сервере.';
+
+            await this.delay(600);
+
+            this.hideTyping();
+            this.addMessage(botText, 'bot');
+            this.saveMessage(botText, 'bot');
+
+        } catch (error) {
+            console.error('Ошибка связи с сервером:', error);
+            this.hideTyping();
+            this.addMessage('Ошибка соединения с сервером. Проверьте, запущен ли бэкенд.', 'bot');
+        }
     }
 
     addMessage(text, sender) {
@@ -98,20 +121,6 @@ export class ChatService {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
-    }
-
-    getMockResponse(text) {
-        const lower = text.toLowerCase();
-        if (lower.includes('привет') || lower.includes('здравствуй')) return 'Здравствуйте! Чем могу помочь?';
-        if (lower.includes('тариф') || lower.includes('цена')) return 'Тарифы:\n- Базовый (100 Мбит/с) — 500р/мес\n- Оптимальный (300 Мбит/с) — 800р/мес\n- Максимальный (1 Гбит/с) — 1200р/мес';
-        if (lower.includes('не работает') || lower.includes('проблем')) return 'Проверьте:\n1) Индикатор на роутере\n2) Кабель\n3) Перезагрузите роутер';
-        if (lower.includes('скорость') || lower.includes('тормозит')) return 'Проверьте скорость интернета на speedtest.net. Норма для тарифа от 70 Мбит/c';
-        if (lower.includes('роутер') || lower.includes('wi-fi')) return 'Попробуйте:\n1) Перезагрузить роутер\n2) Проверить кабель\n3) Сменить канал wi-fi';
-        if (lower.includes('время') || lower.includes('который час')) return 'Сейчас самое время сделать перерыв';
-        if (lower.includes('оплат')) return 'Оплатить можно через личный кабинет, приложение или через банки-партнеры';
-        if (lower.includes('баланс')) return 'Баланс можно посмотреть в личном кабинете';
-        if (lower.includes('спасибо') || lower.includes('благодар')) return 'Обращайтесь!'
-        return 'Извините, я не понял вопрос. Попробуйте переформулировать.';
     }
 }
 
