@@ -37,7 +37,7 @@ export class ChatService {
 
         try {
             // запрос к бэкy
-            const response = await fetch('http://localhost:8000/chat/message', {
+            const response = await fetch('http://localhost:8000/chat/message/demo', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
