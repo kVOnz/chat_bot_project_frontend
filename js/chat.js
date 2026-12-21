@@ -28,6 +28,12 @@ export class ChatService {
             setTimeout(() => { this.messageInput.style.borderColor = ''; }, 1000);
             return;
         }
+
+        if (text.length > 4096) {
+            this.addMessage('Сообщение слишком длинное', 'bot');
+            return;
+        }
+        
         if (this.isTyping) return;
 
         this.addMessage(text, 'user');
